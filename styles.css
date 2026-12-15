@@ -198,10 +198,27 @@ sup {
 /* =========================
    Reglas de impresión
    ========================= */
+@page {
+  size: A4;
+  margin: 0;
+}
+
 @media print {
+  html,
   body {
+    margin: 0;
+    padding: 0;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+
+  /* Fuerza la impresión del fondo y evita una segunda página en blanco */
+  #content {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    overflow: hidden;
+    page-break-after: avoid;
+    break-after: avoid;
   }
 
   #printBtn,
